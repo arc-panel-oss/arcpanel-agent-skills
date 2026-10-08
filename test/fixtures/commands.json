@@ -1,0 +1,6413 @@
+[
+  {
+    "resource": null,
+    "action": null,
+    "operationId": null,
+    "method": null,
+    "path": null,
+    "positionals": [],
+    "flags": [
+      {
+        "name": "version",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "endpoint",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "ca-bundle",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "output",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dry-run",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "yes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wait",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "no-color",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "debug",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "insecure",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "no-retry",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "out",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "input-json",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "non-interactive",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "access-key-id",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "global"
+  },
+  {
+    "resource": "access-keys",
+    "action": "list-sets",
+    "operationId": "listAccessKeySets",
+    "method": "GET",
+    "path": "/access-key-sets",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-catalog",
+    "action": "list",
+    "operationId": "listDockerCatalog",
+    "method": "GET",
+    "path": "/docker-catalog",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-catalog",
+    "action": "get-app",
+    "operationId": "getDockerCatalogApp",
+    "method": "GET",
+    "path": "/docker-catalog/{slug}",
+    "positionals": [
+      "slug"
+    ],
+    "flags": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "notifications",
+    "action": "list",
+    "operationId": "listNotifications",
+    "method": "GET",
+    "path": "/notifications",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "notifications",
+    "action": "delete-all",
+    "operationId": "deleteAllNotifications",
+    "method": "DELETE",
+    "path": "/notifications",
+    "positionals": [],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "notifications",
+    "action": "acknowledge-all",
+    "operationId": "acknowledgeAllNotifications",
+    "method": "POST",
+    "path": "/notifications/acknowledge",
+    "positionals": [],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "notifications",
+    "action": "delete",
+    "operationId": "deleteNotification",
+    "method": "DELETE",
+    "path": "/notifications/{id}",
+    "positionals": [
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "notifications",
+    "action": "acknowledge",
+    "operationId": "acknowledgeNotification",
+    "method": "POST",
+    "path": "/notifications/{id}/acknowledge",
+    "positionals": [
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "list",
+    "operationId": "listPackages",
+    "method": "GET",
+    "path": "/packages",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "create",
+    "operationId": "createPackage",
+    "method": "POST",
+    "path": "/packages",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shell",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nameservers",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "backups-incremental",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "ports",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "get",
+    "operationId": "getPackage",
+    "method": "GET",
+    "path": "/packages/{package}",
+    "positionals": [
+      "package"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "update",
+    "operationId": "updatePackage",
+    "method": "PATCH",
+    "path": "/packages/{package}",
+    "positionals": [
+      "package"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "shell",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nameservers",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "backups-incremental",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "ports",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "delete",
+    "operationId": "deletePackage",
+    "method": "DELETE",
+    "path": "/packages/{package}",
+    "positionals": [
+      "package"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "packages",
+    "action": "copy",
+    "operationId": "copyPackage",
+    "method": "POST",
+    "path": "/packages/{package}/copy",
+    "positionals": [
+      "package"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "search",
+    "action": "query",
+    "operationId": "search",
+    "method": "GET",
+    "path": "/search",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "stats",
+    "action": "list",
+    "operationId": "listStats",
+    "method": "GET",
+    "path": "/stats",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-docker-engine",
+    "operationId": "getDockerEngine",
+    "method": "GET",
+    "path": "/system/docker",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "install-docker-engine",
+    "operationId": "installDockerEngine",
+    "method": "POST",
+    "path": "/system/docker/install",
+    "positionals": [],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-firewall-bans",
+    "operationId": "listFirewallBans",
+    "method": "GET",
+    "path": "/system/firewall/bans",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "create-firewall-ban",
+    "operationId": "createFirewallBan",
+    "method": "POST",
+    "path": "/system/firewall/bans",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "ip",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "chain",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "SSH",
+          "WEB",
+          "FTP",
+          "DNS",
+          "MAIL",
+          "DB",
+          "ARCPANEL"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-firewall-ban",
+    "operationId": "deleteFirewallBan",
+    "method": "DELETE",
+    "path": "/system/firewall/bans/{chain}/{ip}",
+    "positionals": [
+      "chain",
+      "ip"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-firewall-ipsets",
+    "operationId": "listFirewallIpsets",
+    "method": "GET",
+    "path": "/system/firewall/ipsets",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "create-firewall-ipset",
+    "operationId": "createFirewallIpset",
+    "method": "POST",
+    "path": "/system/firewall/ipsets",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "ip-version",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "v4",
+          "v6"
+        ]
+      },
+      {
+        "name": "auto-update",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-firewall-ipset",
+    "operationId": "deleteFirewallIpset",
+    "method": "DELETE",
+    "path": "/system/firewall/ipsets/{name}",
+    "positionals": [
+      "name"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-firewall-rules",
+    "operationId": "listFirewallRules",
+    "method": "GET",
+    "path": "/system/firewall/rules",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "create-firewall-rule",
+    "operationId": "createFirewallRule",
+    "method": "POST",
+    "path": "/system/firewall/rules",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "action",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "ACCEPT",
+          "DROP"
+        ]
+      },
+      {
+        "name": "protocol",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "TCP",
+          "UDP",
+          "ICMP"
+        ]
+      },
+      {
+        "name": "port",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-firewall-rule",
+    "operationId": "getFirewallRule",
+    "method": "GET",
+    "path": "/system/firewall/rules/{rule}",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "update-firewall-rule",
+    "operationId": "updateFirewallRule",
+    "method": "PATCH",
+    "path": "/system/firewall/rules/{rule}",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [
+      {
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "ACCEPT",
+          "DROP"
+        ]
+      },
+      {
+        "name": "protocol",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "TCP",
+          "UDP",
+          "ICMP"
+        ]
+      },
+      {
+        "name": "port",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-firewall-rule",
+    "operationId": "deleteFirewallRule",
+    "method": "DELETE",
+    "path": "/system/firewall/rules/{rule}",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "move-firewall-rule",
+    "operationId": "moveFirewallRule",
+    "method": "POST",
+    "path": "/system/firewall/rules/{rule}/move",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [
+      {
+        "name": "direction",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "up",
+          "down"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "suspend-firewall-rule",
+    "operationId": "suspendFirewallRule",
+    "method": "POST",
+    "path": "/system/firewall/rules/{rule}/suspend",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "unsuspend-firewall-rule",
+    "operationId": "unsuspendFirewallRule",
+    "method": "POST",
+    "path": "/system/firewall/rules/{rule}/unsuspend",
+    "positionals": [
+      "rule"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-graphs",
+    "operationId": "listGraphs",
+    "method": "GET",
+    "path": "/system/graphs",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-graph",
+    "operationId": "getGraph",
+    "method": "GET",
+    "path": "/system/graphs/{graph}",
+    "positionals": [
+      "graph"
+    ],
+    "flags": [
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly",
+          "biennially",
+          "triennially"
+        ]
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-interfaces",
+    "operationId": "listInterfaces",
+    "method": "GET",
+    "path": "/system/interfaces",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-ips",
+    "operationId": "listIps",
+    "method": "GET",
+    "path": "/system/ips",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "create-ip",
+    "operationId": "createIp",
+    "method": "POST",
+    "path": "/system/ips",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "ip",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "netmask",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "interface",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "shared",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nat",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "refresh-ips",
+    "operationId": "refreshIps",
+    "method": "POST",
+    "path": "/system/ips/refresh",
+    "positionals": [],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-ip",
+    "operationId": "getIp",
+    "method": "GET",
+    "path": "/system/ips/{ip}",
+    "positionals": [
+      "ip"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "update-ip",
+    "operationId": "updateIp",
+    "method": "PATCH",
+    "path": "/system/ips/{ip}",
+    "positionals": [
+      "ip"
+    ],
+    "flags": [
+      {
+        "name": "owner",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "shared",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nat",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-ip",
+    "operationId": "deleteIp",
+    "method": "DELETE",
+    "path": "/system/ips/{ip}",
+    "positionals": [
+      "ip"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-system-packages",
+    "operationId": "listSystemPackages",
+    "method": "GET",
+    "path": "/system/packages",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "install-system-package",
+    "operationId": "installSystemPackage",
+    "method": "POST",
+    "path": "/system/packages/{slug}",
+    "positionals": [
+      "slug"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "remove-system-package",
+    "operationId": "removeSystemPackage",
+    "method": "DELETE",
+    "path": "/system/packages/{slug}",
+    "positionals": [
+      "slug"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-port-registry",
+    "operationId": "getPortRegistry",
+    "method": "GET",
+    "path": "/system/ports",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "adopt-port-rule",
+    "operationId": "adoptPortRule",
+    "method": "POST",
+    "path": "/system/ports/adopt",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "port",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "rule",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "allocate-ports",
+    "operationId": "allocatePorts",
+    "method": "POST",
+    "path": "/system/ports/allocate",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "range",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "public-ok",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "close-port-rule",
+    "operationId": "closePortRule",
+    "method": "POST",
+    "path": "/system/ports/close-rule",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "rule",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-port-range",
+    "operationId": "setPortRange",
+    "method": "PUT",
+    "path": "/system/ports/range",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "start",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "end",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "register-port",
+    "operationId": "registerPort",
+    "method": "POST",
+    "path": "/system/ports/register",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "proto",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "tcp",
+          "udp"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "repair-ports",
+    "operationId": "repairPorts",
+    "method": "POST",
+    "path": "/system/ports/repair",
+    "positionals": [],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "add-reserved-ports",
+    "operationId": "addReservedPorts",
+    "method": "POST",
+    "path": "/system/ports/reserved",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "range",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-reserved-ports",
+    "operationId": "deleteReservedPorts",
+    "method": "DELETE",
+    "path": "/system/ports/reserved/{range}",
+    "positionals": [
+      "range"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "restart",
+    "operationId": "restartServer",
+    "method": "POST",
+    "path": "/system/restart",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "confirm-hostname",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-services",
+    "operationId": "listServices",
+    "method": "GET",
+    "path": "/system/services",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-service-status",
+    "operationId": "getServiceStatus",
+    "method": "GET",
+    "path": "/system/services/status/{kind}",
+    "positionals": [
+      "kind"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "restart-service",
+    "operationId": "restartService",
+    "method": "POST",
+    "path": "/system/services/{service}/restart",
+    "positionals": [
+      "service"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "start-service",
+    "operationId": "startService",
+    "method": "POST",
+    "path": "/system/services/{service}/start",
+    "positionals": [
+      "service"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "stop-service",
+    "operationId": "stopService",
+    "method": "POST",
+    "path": "/system/services/{service}/stop",
+    "positionals": [
+      "service"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-settings",
+    "operationId": "getServerSettings",
+    "method": "GET",
+    "path": "/system/settings",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-database-host-password",
+    "operationId": "setDatabaseHostPassword",
+    "method": "PUT",
+    "path": "/system/settings/databases/hosts/{type}/{host}/password",
+    "positionals": [
+      "type",
+      "host"
+    ],
+    "flags": [
+      {
+        "name": "user",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-plugin",
+    "operationId": "setPlugin",
+    "method": "PUT",
+    "path": "/system/settings/plugins/{plugin}",
+    "positionals": [
+      "plugin"
+    ],
+    "flags": [
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-php-versions",
+    "operationId": "setPhpVersions",
+    "method": "PUT",
+    "path": "/system/settings/web/php",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "versions",
+        "type": "string[]",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "update-settings",
+    "operationId": "updateServerSettings",
+    "method": "PATCH",
+    "path": "/system/settings/{tab}",
+    "positionals": [
+      "tab"
+    ],
+    "flags": [
+      {
+        "name": "hostname",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "language-all",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "theme",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "user-theme",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "body-debug",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "experimental",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "php-default",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "webmail-alias",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "relay",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "relay-host",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "relay-port",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "relay-user",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "relay-password",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "pma-alias",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "pga-alias",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "local",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "gzip",
+          "zstd"
+        ]
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "remote",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "remote-type",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "ftp",
+          "sftp",
+          "b2",
+          "rclone"
+        ]
+      },
+      {
+        "name": "host",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "username",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bucket",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "key-id",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "incremental",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "repo",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "snapshots",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "keep-daily",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "keep-weekly",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "keep-monthly",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "keep-yearly",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "certificate",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "key",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "login-style",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "default",
+          "old"
+        ]
+      },
+      {
+        "name": "inactive-session-timeout",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "policy-csrf-strictness",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "name": "policy-system-password-reset",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-edit-details",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-edit-web-templates",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-edit-dns-templates",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-view-logs",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-delete-logs",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-user-view-suspended",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-backup-suspended-users",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-sync-error-documents",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "policy-sync-skeleton",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "enforce-subdomain-ownership",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "app-installer",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "app-name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "subject-email",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "from-name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "from-email",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "hide-docs",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "no",
+          "yes"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "tasks",
+    "action": "list-system",
+    "operationId": "listSystemTasks",
+    "method": "GET",
+    "path": "/system/tasks",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-updates",
+    "operationId": "listUpdates",
+    "method": "GET",
+    "path": "/system/updates",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "run-updates",
+    "operationId": "runUpdates",
+    "method": "POST",
+    "path": "/system/updates",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "package",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "arcpanel",
+          "arcpanel-nginx",
+          "arcpanel-php"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-update-settings",
+    "operationId": "setUpdateSettings",
+    "method": "PUT",
+    "path": "/system/updates/settings",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "auto-update",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "send-email",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "send-log",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "tasks",
+    "action": "get",
+    "operationId": "getTask",
+    "method": "GET",
+    "path": "/tasks/{id}",
+    "positionals": [
+      "id"
+    ],
+    "flags": [
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "list",
+    "operationId": "listUsers",
+    "method": "GET",
+    "path": "/users",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "user",
+          "admin",
+          "reseller"
+        ]
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "create",
+    "operationId": "createUser",
+    "method": "POST",
+    "path": "/users",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "username",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "package",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "user",
+          "admin",
+          "reseller"
+        ]
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "login-disabled",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "get",
+    "operationId": "getUser",
+    "method": "GET",
+    "path": "/users/{user}",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "update",
+    "operationId": "updateUser",
+    "method": "PATCH",
+    "path": "/users/{user}",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nameservers",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "allowed-ips",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "login-disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "user",
+          "admin",
+          "reseller"
+        ]
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "shell",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "php-cli",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "delete",
+    "operationId": "deleteUser",
+    "method": "DELETE",
+    "path": "/users/{user}",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "access-keys",
+    "action": "list",
+    "operationId": "listAccessKeys",
+    "method": "GET",
+    "path": "/users/{user}/access-keys",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "access-keys",
+    "action": "create",
+    "operationId": "createAccessKey",
+    "method": "POST",
+    "path": "/users/{user}/access-keys",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "permissions",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "access-keys",
+    "action": "get",
+    "operationId": "getAccessKey",
+    "method": "GET",
+    "path": "/users/{user}/access-keys/{key}",
+    "positionals": [
+      "user",
+      "key"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "access-keys",
+    "action": "delete",
+    "operationId": "deleteAccessKey",
+    "method": "DELETE",
+    "path": "/users/{user}/access-keys/{key}",
+    "positionals": [
+      "user",
+      "key"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "logs",
+    "action": "list-user-auth",
+    "operationId": "listUserAuthLogs",
+    "method": "GET",
+    "path": "/users/{user}/auth-logs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "logs",
+    "action": "clear-user-auth",
+    "operationId": "clearUserAuthLogs",
+    "method": "DELETE",
+    "path": "/users/{user}/auth-logs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "set-exclusions",
+    "operationId": "setBackupExclusions",
+    "method": "PUT",
+    "path": "/users/{user}/backup-exclusions",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "web",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "dns",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "mail",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "db",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "cron",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "user",
+        "type": "string[]",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "get-exclusions",
+    "operationId": "getBackupExclusions",
+    "method": "GET",
+    "path": "/users/{user}/backup-exclusions",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "list",
+    "operationId": "listBackups",
+    "method": "GET",
+    "path": "/users/{user}/backups",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "create",
+    "operationId": "createBackup",
+    "method": "POST",
+    "path": "/users/{user}/backups",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "get",
+    "operationId": "getBackup",
+    "method": "GET",
+    "path": "/users/{user}/backups/{backup}",
+    "positionals": [
+      "user",
+      "backup"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "delete",
+    "operationId": "deleteBackup",
+    "method": "DELETE",
+    "path": "/users/{user}/backups/{backup}",
+    "positionals": [
+      "user",
+      "backup"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "download",
+    "operationId": "downloadBackup",
+    "method": "GET",
+    "path": "/users/{user}/backups/{backup}/download",
+    "positionals": [
+      "user",
+      "backup"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": true,
+    "kind": "json-or-binary"
+  },
+  {
+    "resource": "backups",
+    "action": "restore",
+    "operationId": "restoreBackup",
+    "method": "POST",
+    "path": "/users/{user}/backups/{backup}/restore",
+    "positionals": [
+      "user",
+      "backup"
+    ],
+    "flags": [
+      {
+        "name": "web",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "dns",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "mail",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "db",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "udir",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "cron",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "list-jobs",
+    "operationId": "listCronJobs",
+    "method": "GET",
+    "path": "/users/{user}/cron-jobs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "create-job",
+    "operationId": "createCronJob",
+    "method": "POST",
+    "path": "/users/{user}/cron-jobs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "schedule",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "command",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "get-job",
+    "operationId": "getCronJob",
+    "method": "GET",
+    "path": "/users/{user}/cron-jobs/{id}",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "update-job",
+    "operationId": "updateCronJob",
+    "method": "PATCH",
+    "path": "/users/{user}/cron-jobs/{id}",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [
+      {
+        "name": "schedule",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "command",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "delete-job",
+    "operationId": "deleteCronJob",
+    "method": "DELETE",
+    "path": "/users/{user}/cron-jobs/{id}",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "suspend-job",
+    "operationId": "suspendCronJob",
+    "method": "POST",
+    "path": "/users/{user}/cron-jobs/{id}/suspend",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "unsuspend-job",
+    "operationId": "unsuspendCronJob",
+    "method": "POST",
+    "path": "/users/{user}/cron-jobs/{id}/unsuspend",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "get-reports",
+    "operationId": "getCronReports",
+    "method": "GET",
+    "path": "/users/{user}/cron-reports",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "cron",
+    "action": "set-reports",
+    "operationId": "setCronReports",
+    "method": "PUT",
+    "path": "/users/{user}/cron-reports",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "list",
+    "operationId": "listDatabases",
+    "method": "GET",
+    "path": "/users/{user}/databases",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "create",
+    "operationId": "createDatabase",
+    "method": "POST",
+    "path": "/users/{user}/databases",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "db-user",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "host",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "charset",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "big5",
+          "dec8",
+          "cp850",
+          "hp8",
+          "koi8r",
+          "latin1",
+          "latin2",
+          "swe7",
+          "ascii",
+          "ujis",
+          "sjis",
+          "hebrew",
+          "tis620",
+          "euckr",
+          "koi8u",
+          "gb2312",
+          "greek",
+          "cp1250",
+          "gbk",
+          "latin5",
+          "armscii8",
+          "utf8",
+          "utf8mb4",
+          "ucs2",
+          "cp866",
+          "keybcs2",
+          "macce",
+          "macroman",
+          "cp852",
+          "latin7",
+          "cp1251",
+          "cp1256",
+          "cp1257",
+          "binary",
+          "geostd8",
+          "cp932",
+          "eucjpms"
+        ]
+      },
+      {
+        "name": "send-credentials-to",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "get",
+    "operationId": "getDatabase",
+    "method": "GET",
+    "path": "/users/{user}/databases/{database}",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "update",
+    "operationId": "updateDatabase",
+    "method": "PATCH",
+    "path": "/users/{user}/databases/{database}",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [
+      {
+        "name": "db-user",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "delete",
+    "operationId": "deleteDatabase",
+    "method": "DELETE",
+    "path": "/users/{user}/databases/{database}",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "dump",
+    "operationId": "dumpDatabase",
+    "method": "POST",
+    "path": "/users/{user}/databases/{database}/dump",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "binary"
+  },
+  {
+    "resource": "databases",
+    "action": "change-password",
+    "operationId": "changeDatabasePassword",
+    "method": "PUT",
+    "path": "/users/{user}/databases/{database}/password",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "rebuild",
+    "operationId": "rebuildDatabase",
+    "method": "POST",
+    "path": "/users/{user}/databases/{database}/rebuild",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "suspend",
+    "operationId": "suspendDatabase",
+    "method": "POST",
+    "path": "/users/{user}/databases/{database}/suspend",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "databases",
+    "action": "unsuspend",
+    "operationId": "unsuspendDatabase",
+    "method": "POST",
+    "path": "/users/{user}/databases/{database}/unsuspend",
+    "positionals": [
+      "user",
+      "database"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "list-zones",
+    "operationId": "listDnsZones",
+    "method": "GET",
+    "path": "/users/{user}/dns-zones",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "create-zone",
+    "operationId": "createDnsZone",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "ip",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "template",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "nameservers",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "dnssec",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "ttl",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "expiry",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "get-zone",
+    "operationId": "getDnsZone",
+    "method": "GET",
+    "path": "/users/{user}/dns-zones/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "update-zone",
+    "operationId": "updateDnsZone",
+    "method": "PATCH",
+    "path": "/users/{user}/dns-zones/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "ip",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "template",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "ttl",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "soa",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "expiry",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dnssec",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "delete-zone",
+    "operationId": "deleteDnsZone",
+    "method": "DELETE",
+    "path": "/users/{user}/dns-zones/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "get-zone-dnssec",
+    "operationId": "getDnsZoneDnssec",
+    "method": "GET",
+    "path": "/users/{user}/dns-zones/{domain}/dnssec",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "rebuild-zone",
+    "operationId": "rebuildDnsZone",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/rebuild",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "list-records",
+    "operationId": "listDnsRecords",
+    "method": "GET",
+    "path": "/users/{user}/dns-zones/{domain}/records",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "A",
+          "AAAA",
+          "CAA",
+          "CNAME",
+          "DNSKEY",
+          "DS",
+          "IPSECKEY",
+          "KEY",
+          "MX",
+          "NS",
+          "PTR",
+          "SPF",
+          "SRV",
+          "TLSA",
+          "TXT"
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "create-record",
+    "operationId": "createDnsRecord",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/records",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "A",
+          "AAAA",
+          "CAA",
+          "CNAME",
+          "DNSKEY",
+          "DS",
+          "IPSECKEY",
+          "KEY",
+          "MX",
+          "NS",
+          "PTR",
+          "SPF",
+          "SRV",
+          "TLSA",
+          "TXT"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "priority",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ttl",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "get-record",
+    "operationId": "getDnsRecord",
+    "method": "GET",
+    "path": "/users/{user}/dns-zones/{domain}/records/{id}",
+    "positionals": [
+      "user",
+      "domain",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "update-record",
+    "operationId": "updateDnsRecord",
+    "method": "PATCH",
+    "path": "/users/{user}/dns-zones/{domain}/records/{id}",
+    "positionals": [
+      "user",
+      "domain",
+      "id"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "A",
+          "AAAA",
+          "CAA",
+          "CNAME",
+          "DNSKEY",
+          "DS",
+          "IPSECKEY",
+          "KEY",
+          "MX",
+          "NS",
+          "PTR",
+          "SPF",
+          "SRV",
+          "TLSA",
+          "TXT"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "priority",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ttl",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "delete-record",
+    "operationId": "deleteDnsRecord",
+    "method": "DELETE",
+    "path": "/users/{user}/dns-zones/{domain}/records/{id}",
+    "positionals": [
+      "user",
+      "domain",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "suspend-record",
+    "operationId": "suspendDnsRecord",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/records/{id}/suspend",
+    "positionals": [
+      "user",
+      "domain",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "unsuspend-record",
+    "operationId": "unsuspendDnsRecord",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/records/{id}/unsuspend",
+    "positionals": [
+      "user",
+      "domain",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "suspend-zone",
+    "operationId": "suspendDnsZone",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/suspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "dns",
+    "action": "unsuspend-zone",
+    "operationId": "unsuspendDnsZone",
+    "method": "POST",
+    "path": "/users/{user}/dns-zones/{domain}/unsuspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "list",
+    "operationId": "listDockerApps",
+    "method": "GET",
+    "path": "/users/{user}/docker-apps",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "create",
+    "operationId": "createDockerApp",
+    "method": "POST",
+    "path": "/users/{user}/docker-apps",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "domain",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "vars",
+        "type": "string[]",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "get",
+    "operationId": "getDockerApp",
+    "method": "GET",
+    "path": "/users/{user}/docker-apps/{name}",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "delete",
+    "operationId": "deleteDockerApp",
+    "method": "DELETE",
+    "path": "/users/{user}/docker-apps/{name}",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "keep-data",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "set-domain",
+    "operationId": "setDockerAppDomain",
+    "method": "PUT",
+    "path": "/users/{user}/docker-apps/{name}/domain",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "get-env",
+    "operationId": "getDockerAppEnv",
+    "method": "GET",
+    "path": "/users/{user}/docker-apps/{name}/env",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "set-env",
+    "operationId": "setDockerAppEnv",
+    "method": "PUT",
+    "path": "/users/{user}/docker-apps/{name}/env",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "vars",
+        "type": "string[]",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "set-limits",
+    "operationId": "setDockerAppLimits",
+    "method": "PUT",
+    "path": "/users/{user}/docker-apps/{name}/limits",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "cpus",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "memory-mb",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "get-logs",
+    "operationId": "getDockerAppLogs",
+    "method": "GET",
+    "path": "/users/{user}/docker-apps/{name}/logs",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "after",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "service",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "restart",
+    "operationId": "restartDockerApp",
+    "method": "POST",
+    "path": "/users/{user}/docker-apps/{name}/restart",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "start",
+    "operationId": "startDockerApp",
+    "method": "POST",
+    "path": "/users/{user}/docker-apps/{name}/start",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "stop",
+    "operationId": "stopDockerApp",
+    "method": "POST",
+    "path": "/users/{user}/docker-apps/{name}/stop",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "docker-apps",
+    "action": "start-task",
+    "operationId": "startDockerAppTask",
+    "method": "POST",
+    "path": "/users/{user}/docker-apps/{name}/tasks",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "action",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "install",
+          "update",
+          "rollback",
+          "snapshot"
+        ]
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "list",
+    "operationId": "listFiles",
+    "method": "GET",
+    "path": "/users/{user}/files",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "name",
+          "size",
+          "mtime"
+        ]
+      },
+      {
+        "name": "order",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      {
+        "name": "hidden",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "change-mode",
+    "operationId": "changeFileMode",
+    "method": "POST",
+    "path": "/users/{user}/files/chmod",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "mode",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "files-mode",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "recursive",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "compress",
+    "operationId": "compressFiles",
+    "method": "POST",
+    "path": "/users/{user}/files/compress",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "read",
+    "operationId": "readFile",
+    "method": "GET",
+    "path": "/users/{user}/files/content",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "save",
+    "operationId": "saveFile",
+    "method": "PUT",
+    "path": "/users/{user}/files/content",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "hash",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "copy",
+    "operationId": "copyFiles",
+    "method": "POST",
+    "path": "/users/{user}/files/copy",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "destination",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "on-conflict",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "fail",
+          "skip",
+          "overwrite",
+          "rename"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "delete",
+    "operationId": "deleteFiles",
+    "method": "POST",
+    "path": "/users/{user}/files/delete",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "create-directory",
+    "operationId": "createDirectory",
+    "method": "POST",
+    "path": "/users/{user}/files/directories",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "download",
+    "operationId": "downloadFiles",
+    "method": "POST",
+    "path": "/users/{user}/files/download",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json-or-binary"
+  },
+  {
+    "resource": "files",
+    "action": "extract-archive",
+    "operationId": "extractArchive",
+    "method": "POST",
+    "path": "/users/{user}/files/extract",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "destination",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "get-info",
+    "operationId": "getFileInfo",
+    "method": "GET",
+    "path": "/users/{user}/files/info",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "move",
+    "operationId": "moveFiles",
+    "method": "POST",
+    "path": "/users/{user}/files/move",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "paths",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "destination",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "on-conflict",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "fail",
+          "skip",
+          "overwrite",
+          "rename"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "rename",
+    "operationId": "renameFile",
+    "method": "POST",
+    "path": "/users/{user}/files/rename",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "search",
+    "operationId": "searchFiles",
+    "method": "GET",
+    "path": "/users/{user}/files/search",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "q",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "get-folder-size",
+    "operationId": "getFolderSize",
+    "method": "GET",
+    "path": "/users/{user}/files/size",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "create",
+    "operationId": "createFile",
+    "method": "POST",
+    "path": "/users/{user}/files/touch",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "logs",
+    "action": "list-user",
+    "operationId": "listUserLogs",
+    "method": "GET",
+    "path": "/users/{user}/logs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "logs",
+    "action": "clear-user",
+    "operationId": "clearUserLogs",
+    "method": "DELETE",
+    "path": "/users/{user}/logs",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "list-domains",
+    "operationId": "listMailDomains",
+    "method": "GET",
+    "path": "/users/{user}/mail-domains",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "create-domain",
+    "operationId": "createMailDomain",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "antispam",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "antivirus",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "dkim",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "get-domain",
+    "operationId": "getMailDomain",
+    "method": "GET",
+    "path": "/users/{user}/mail-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "update-domain",
+    "operationId": "updateMailDomain",
+    "method": "PATCH",
+    "path": "/users/{user}/mail-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "antispam",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "antivirus",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "dkim",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "reject",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "catchall",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "webmail",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rate-limit",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "delete-domain",
+    "operationId": "deleteMailDomain",
+    "method": "DELETE",
+    "path": "/users/{user}/mail-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "list-accounts",
+    "operationId": "listMailAccounts",
+    "method": "GET",
+    "path": "/users/{user}/mail-domains/{domain}/accounts",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "create-account",
+    "operationId": "createMailAccount",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/accounts",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "quota-mb",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "aliases",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "forwards",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "forward-only",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "rate-limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "send-credentials-to",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "discard-all",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "get-account",
+    "operationId": "getMailAccount",
+    "method": "GET",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "update-account",
+    "operationId": "updateMailAccount",
+    "method": "PATCH",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [
+      {
+        "name": "quota-mb",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "aliases",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "forwards",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "forward-only",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "discard-all",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "autoreply",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rate-limit",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "delete-account",
+    "operationId": "deleteMailAccount",
+    "method": "DELETE",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "change-account-password",
+    "operationId": "changeMailAccountPassword",
+    "method": "PUT",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}/password",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "suspend-account",
+    "operationId": "suspendMailAccount",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}/suspend",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "unsuspend-account",
+    "operationId": "unsuspendMailAccount",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/accounts/{account}/unsuspend",
+    "positionals": [
+      "user",
+      "domain",
+      "account"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "get-domain-dns-records",
+    "operationId": "getMailDomainDnsRecords",
+    "method": "GET",
+    "path": "/users/{user}/mail-domains/{domain}/dns-records",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "request-domain-lets-encrypt",
+    "operationId": "requestMailDomainLetsEncrypt",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/letsencrypt",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "key-algorithm",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "ecdsa-256",
+          "ecdsa-384",
+          "rsa"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "rebuild-domain",
+    "operationId": "rebuildMailDomain",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/rebuild",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "set-domain-smtp-relay",
+    "operationId": "setMailDomainSmtpRelay",
+    "method": "PUT",
+    "path": "/users/{user}/mail-domains/{domain}/smtp-relay",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "host",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "username",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "delete-domain-smtp-relay",
+    "operationId": "deleteMailDomainSmtpRelay",
+    "method": "DELETE",
+    "path": "/users/{user}/mail-domains/{domain}/smtp-relay",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "set-domain-ssl",
+    "operationId": "setMailDomainSsl",
+    "method": "PUT",
+    "path": "/users/{user}/mail-domains/{domain}/ssl",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "certificate",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "key",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "ca",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "delete-domain-ssl",
+    "operationId": "deleteMailDomainSsl",
+    "method": "DELETE",
+    "path": "/users/{user}/mail-domains/{domain}/ssl",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "suspend-domain",
+    "operationId": "suspendMailDomain",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/suspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "mail",
+    "action": "unsuspend-domain",
+    "operationId": "unsuspendMailDomain",
+    "method": "POST",
+    "path": "/users/{user}/mail-domains/{domain}/unsuspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "get-account",
+    "operationId": "getNodeAccount",
+    "method": "GET",
+    "path": "/users/{user}/node",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "set-enabled",
+    "operationId": "setNodeEnabled",
+    "method": "PUT",
+    "path": "/users/{user}/node",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "list",
+    "operationId": "listNodeApps",
+    "method": "GET",
+    "path": "/users/{user}/node-apps",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "create",
+    "operationId": "createNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "start",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "port",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "cwd",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "instances",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "template",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "detect",
+    "operationId": "detectNodeApp",
+    "method": "GET",
+    "path": "/users/{user}/node-apps/detect/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "cwd",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "get",
+    "operationId": "getNodeApp",
+    "method": "GET",
+    "path": "/users/{user}/node-apps/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "update",
+    "operationId": "updateNodeApp",
+    "method": "PATCH",
+    "path": "/users/{user}/node-apps/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "start",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "cwd",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "instances",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "memory-mb",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "delete",
+    "operationId": "deleteNodeApp",
+    "method": "DELETE",
+    "path": "/users/{user}/node-apps/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "keep-files",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "build",
+    "operationId": "buildNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/build",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "script",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "get-env",
+    "operationId": "getNodeAppEnv",
+    "method": "GET",
+    "path": "/users/{user}/node-apps/{domain}/env",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "reveal",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "set-env",
+    "operationId": "setNodeAppEnv",
+    "method": "PUT",
+    "path": "/users/{user}/node-apps/{domain}/env",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "install",
+    "operationId": "installNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/install",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "get-logs",
+    "operationId": "getNodeAppLogs",
+    "method": "GET",
+    "path": "/users/{user}/node-apps/{domain}/logs",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "after",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "stream",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "install",
+          "out",
+          "err",
+          "build"
+        ]
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "reload",
+    "operationId": "reloadNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/reload",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "restart",
+    "operationId": "restartNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/restart",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "start",
+    "operationId": "startNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/start",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node-apps",
+    "action": "stop",
+    "operationId": "stopNodeApp",
+    "method": "POST",
+    "path": "/users/{user}/node-apps/{domain}/stop",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "list-releases",
+    "operationId": "listNodeReleases",
+    "method": "GET",
+    "path": "/users/{user}/node/releases",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "list-versions",
+    "operationId": "listNodeVersions",
+    "method": "GET",
+    "path": "/users/{user}/node/versions",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "install-version",
+    "operationId": "installNodeVersion",
+    "method": "POST",
+    "path": "/users/{user}/node/versions",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "spec",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "delete-version",
+    "operationId": "deleteNodeVersion",
+    "method": "DELETE",
+    "path": "/users/{user}/node/versions/{version}",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "set-default-version",
+    "operationId": "setNodeDefaultVersion",
+    "method": "PUT",
+    "path": "/users/{user}/node/versions/{version}/default",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "list-packages",
+    "operationId": "listNodePackages",
+    "method": "GET",
+    "path": "/users/{user}/node/versions/{version}/packages",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "install-package",
+    "operationId": "installNodePackage",
+    "method": "POST",
+    "path": "/users/{user}/node/versions/{version}/packages",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [
+      {
+        "name": "spec",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "check-packages",
+    "operationId": "checkNodePackages",
+    "method": "POST",
+    "path": "/users/{user}/node/versions/{version}/packages/check",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "update-packages",
+    "operationId": "updateNodePackages",
+    "method": "POST",
+    "path": "/users/{user}/node/versions/{version}/packages/update",
+    "positionals": [
+      "user",
+      "version"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "node",
+    "action": "delete-package",
+    "operationId": "deleteNodePackage",
+    "method": "DELETE",
+    "path": "/users/{user}/node/versions/{version}/packages/{package}",
+    "positionals": [
+      "user",
+      "version",
+      "package"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "change-package",
+    "operationId": "changeUserPackage",
+    "method": "PUT",
+    "path": "/users/{user}/package",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "package",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "change-password",
+    "operationId": "changeUserPassword",
+    "method": "PUT",
+    "path": "/users/{user}/password",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "password",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "list",
+    "operationId": "listPorts",
+    "method": "GET",
+    "path": "/users/{user}/ports",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "give",
+    "operationId": "givePorts",
+    "method": "POST",
+    "path": "/users/{user}/ports/give",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "to",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "range",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "request",
+    "operationId": "requestPorts",
+    "method": "POST",
+    "path": "/users/{user}/ports/request",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "count",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "reserve",
+    "operationId": "reservePort",
+    "method": "POST",
+    "path": "/users/{user}/ports/reserve",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "port",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "proto",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "tcp",
+          "udp"
+        ]
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "delete",
+    "operationId": "deletePorts",
+    "method": "DELETE",
+    "path": "/users/{user}/ports/{range}",
+    "positionals": [
+      "user",
+      "range"
+    ],
+    "flags": [
+      {
+        "name": "force",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "set-public",
+    "operationId": "setPortPublic",
+    "method": "PUT",
+    "path": "/users/{user}/ports/{range}/public",
+    "positionals": [
+      "user",
+      "range"
+    ],
+    "flags": [
+      {
+        "name": "proto",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "tcp",
+          "udp"
+        ]
+      },
+      {
+        "name": "public",
+        "type": "boolean",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "set-public-ok",
+    "operationId": "setPortPublicOk",
+    "method": "PUT",
+    "path": "/users/{user}/ports/{range}/public-ok",
+    "positionals": [
+      "user",
+      "range"
+    ],
+    "flags": [
+      {
+        "name": "public-ok",
+        "type": "boolean",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "reclaim",
+    "operationId": "reclaimPorts",
+    "method": "POST",
+    "path": "/users/{user}/ports/{range}/reclaim",
+    "positionals": [
+      "user",
+      "range"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ports",
+    "action": "release",
+    "operationId": "releasePort",
+    "method": "POST",
+    "path": "/users/{user}/ports/{range}/release",
+    "positionals": [
+      "user",
+      "range"
+    ],
+    "flags": [
+      {
+        "name": "proto",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "tcp",
+          "udp"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "create-snapshot",
+    "operationId": "createSnapshot",
+    "method": "POST",
+    "path": "/users/{user}/snapshots",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "list-snapshots",
+    "operationId": "listSnapshots",
+    "method": "GET",
+    "path": "/users/{user}/snapshots",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "delete-snapshot",
+    "operationId": "deleteSnapshot",
+    "method": "DELETE",
+    "path": "/users/{user}/snapshots/{snapshot}",
+    "positionals": [
+      "user",
+      "snapshot"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "get-snapshot",
+    "operationId": "getSnapshot",
+    "method": "GET",
+    "path": "/users/{user}/snapshots/{snapshot}",
+    "positionals": [
+      "user",
+      "snapshot"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "list-snapshot-files",
+    "operationId": "listSnapshotFiles",
+    "method": "GET",
+    "path": "/users/{user}/snapshots/{snapshot}/files",
+    "positionals": [
+      "user",
+      "snapshot"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "backups",
+    "action": "restore-snapshot",
+    "operationId": "restoreSnapshot",
+    "method": "POST",
+    "path": "/users/{user}/snapshots/{snapshot}/restore",
+    "positionals": [
+      "user",
+      "snapshot"
+    ],
+    "flags": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "web",
+          "dns",
+          "mail",
+          "db",
+          "cron"
+        ]
+      },
+      {
+        "name": "object",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "ssh-keys",
+    "action": "list",
+    "operationId": "listSshKeys",
+    "method": "GET",
+    "path": "/users/{user}/ssh-keys",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ssh-keys",
+    "action": "add",
+    "operationId": "addSshKey",
+    "method": "POST",
+    "path": "/users/{user}/ssh-keys",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "key",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "ssh-keys",
+    "action": "delete",
+    "operationId": "deleteSshKey",
+    "method": "DELETE",
+    "path": "/users/{user}/ssh-keys/{id}",
+    "positionals": [
+      "user",
+      "id"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "stats",
+    "action": "list-user",
+    "operationId": "listUserStats",
+    "method": "GET",
+    "path": "/users/{user}/stats",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "suspend",
+    "operationId": "suspendUser",
+    "method": "POST",
+    "path": "/users/{user}/suspend",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "tasks",
+    "action": "list-user",
+    "operationId": "listUserTasks",
+    "method": "GET",
+    "path": "/users/{user}/tasks",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "disable-two-factor",
+    "operationId": "disableUserTwoFactor",
+    "method": "DELETE",
+    "path": "/users/{user}/two-factor",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "users",
+    "action": "unsuspend",
+    "operationId": "unsuspendUser",
+    "method": "POST",
+    "path": "/users/{user}/unsuspend",
+    "positionals": [
+      "user"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "list",
+    "operationId": "listWebDomains",
+    "method": "GET",
+    "path": "/users/{user}/web-domains",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "create",
+    "operationId": "createWebDomain",
+    "method": "POST",
+    "path": "/users/{user}/web-domains",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "ip",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "aliases",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "dns",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "mail",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "proxy",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "proxy-extensions",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "backend-port",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "get",
+    "operationId": "getWebDomain",
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "update",
+    "operationId": "updateWebDomain",
+    "method": "PATCH",
+    "path": "/users/{user}/web-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "ip",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "proxy",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "proxy-extensions",
+        "type": "string[]",
+        "required": false
+      },
+      {
+        "name": "backend-port",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "delete",
+    "operationId": "deleteWebDomain",
+    "method": "DELETE",
+    "path": "/users/{user}/web-domains/{domain}",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "add-alias",
+    "operationId": "addWebDomainAlias",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/aliases",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "alias",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "delete-alias",
+    "operationId": "deleteWebDomainAlias",
+    "method": "DELETE",
+    "path": "/users/{user}/web-domains/{domain}/aliases/{alias}",
+    "positionals": [
+      "user",
+      "domain",
+      "alias"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "request-lets-encrypt",
+    "operationId": "requestWebDomainLetsEncrypt",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/letsencrypt",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "key-algorithm",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "ecdsa-256",
+          "ecdsa-384",
+          "rsa"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "get-logs",
+    "operationId": "getWebDomainLogs",
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}/logs",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "error",
+          "access"
+        ]
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "purge-cache",
+    "operationId": "purgeWebDomainCache",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/purge-cache",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "rebuild",
+    "operationId": "rebuildWebDomain",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/rebuild",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "set-ssl",
+    "operationId": "setWebDomainSsl",
+    "method": "PUT",
+    "path": "/users/{user}/web-domains/{domain}/ssl",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "certificate",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "key",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "ca",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "force",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "hsts",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "delete-ssl",
+    "operationId": "deleteWebDomainSsl",
+    "method": "DELETE",
+    "path": "/users/{user}/web-domains/{domain}/ssl",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "suspend",
+    "operationId": "suspendWebDomain",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/suspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "unsuspend",
+    "operationId": "unsuspendWebDomain",
+    "method": "POST",
+    "path": "/users/{user}/web-domains/{domain}/unsuspend",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "configure",
+    "action": null,
+    "operationId": null,
+    "method": null,
+    "path": null,
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "local"
+  },
+  {
+    "resource": "configure",
+    "action": "list",
+    "operationId": null,
+    "method": null,
+    "path": null,
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "local"
+  },
+  {
+    "resource": "whoami",
+    "action": null,
+    "operationId": "getMe",
+    "method": "GET",
+    "path": "/me",
+    "positionals": [],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "completion",
+    "action": null,
+    "operationId": null,
+    "method": null,
+    "path": null,
+    "positionals": [
+      "shell"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "local"
+  },
+  {
+    "resource": "commands",
+    "action": null,
+    "operationId": null,
+    "method": null,
+    "path": null,
+    "positionals": [],
+    "flags": [
+      {
+        "name": "resource",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "local"
+  },
+  {
+    "resource": "tasks",
+    "action": "wait",
+    "operationId": "getTask",
+    "method": "GET",
+    "path": "/tasks/{id}",
+    "positionals": [
+      "id"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "files",
+    "action": "upload",
+    "operationId": "startUpload",
+    "method": "POST",
+    "path": "/users/{user}/files/uploads",
+    "positionals": [
+      "user",
+      "local-path"
+    ],
+    "flags": [
+      {
+        "name": "path",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "on-conflict",
+        "type": "string",
+        "required": false,
+        "enum": [
+          "fail",
+          "skip",
+          "overwrite",
+          "rename"
+        ]
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "arcpanel-agent-skills",
+  "owner": {
+    "name": "ArcPanel contributors",
+    "url": "https://github.com/arc-panel-oss"
+  },
+  "metadata": {
+    "description": "Agent skills that operate ArcPanel servers through the arc command line tool."
+  },
+  "plugins": [
+    {
+      "name": "arcpanel",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Operate ArcPanel servers through the arc command: read-only diagnosis, dry runs and confirmed changes.",
+      "license": "MIT",
+      "category": "devops"
+    }
+  ]
+}

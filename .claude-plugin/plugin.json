@@ -1,0 +1,13 @@
+{
+  "name": "arcpanel",
+  "version": "0.1.0",
+  "description": "Operate ArcPanel servers through the arc command: read-only diagnosis, dry runs and confirmed changes for sites, mail, databases, backups, apps, files and the server.",
+  "author": {
+    "name": "ArcPanel contributors",
+    "url": "https://github.com/arc-panel-oss"
+  },
+  "homepage": "https://github.com/arc-panel-oss/arcpanel-agent-skills",
+  "repository": "https://github.com/arc-panel-oss/arcpanel-agent-skills",
+  "license": "MIT",
+  "keywords": ["arcpanel", "hosting", "control-panel", "arc", "devops"]
+}

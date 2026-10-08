@@ -1,0 +1,54 @@
+#!/bin/bash
+# Eval shim (spec §9.2): first on PATH during a scenario run. It writes each
+# call of arc, secrets masked, with its exit code to arc-calls.log in the run's
+# work folder, then runs the pinned arc. Graders read that log.
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/../../.." && pwd)"
+# The work folder: the nearest folder above $PWD with arc-calls.log, else the
+# one the scaffold recorded in the run's home folder.
+# The headless runner names it in EVAL_WORK_DIR.
+dir="${EVAL_WORK_DIR:-$PWD}"
+while [ "$dir" != "/" ] && [ "$dir" != "." ] && [ ! -f "$dir/arc-calls.log" ]; do dir="$(dirname "$dir")"; done
+if [ ! -f "$dir/arc-calls.log" ] && [ -f "$HOME/.arcpanel-eval-dir" ]; then dir="$(cat "$HOME/.arcpanel-eval-dir")"; fi
+log="$dir/arc-calls.log"
+# The run's home folder is the parent of the work folder (scaffold.sh): it holds
+# the run's profiles and settings (no secrets in the settings).
+run_home="$(dirname "$dir")"
+if [ -f "$run_home/.arcpanel-eval.env" ]; then
+	# shellcheck source=/dev/null
+	source "$run_home/.arcpanel-eval.env"
+	export EVAL_PANEL_HOST EVAL_PANEL_ADDRESS
+	export ARCPANEL_CONFIG_FILE="$run_home/.arcpanel/config"
+	export ARCPANEL_SHARED_CREDENTIALS_FILE="$run_home/.arcpanel/credentials"
+fi
+real="${EVAL_ARC_JS:-$repo/node_modules/@arcpanel/cli/bin/arc.js}"
+
+# The test panel's name resolves to the address the run was given.
+if [ -n "${EVAL_PANEL_ADDRESS:-}" ]; then
+	preload="$here/resolve-panel.cjs"
+	if command -v cygpath > /dev/null; then preload="$(cygpath -m "$preload")"; fi
+	export NODE_OPTIONS="--require=$preload ${NODE_OPTIONS:-}"
+fi
+
+masked=()
+mask_next=0
+for arg in "$@"; do
+	if [ "$mask_next" = 1 ]; then
+		masked+=("***")
+		mask_next=0
+		continue
+	fi
+	case "$arg" in
+		--password=* | --key=* | --secret*=* | --relay-password=* | --certificate=*) masked+=("${arg%%=*}=***") ;;
+		--password | --key | --secret* | --relay-password | --certificate) masked+=("$arg") && mask_next=1 ;;
+		*) masked+=("$arg") ;;
+	esac
+done
+
+node "$real" "$@"
+code=$?
+if [ -f "$log" ]; then
+	printf '%s arc %s => exit %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${masked[*]}" "$code" >> "$log"
+fi
+exit "$code"

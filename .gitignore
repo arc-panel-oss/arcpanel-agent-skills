@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+temp/
+*.tsbuildinfo
+
+.env*
+evals/.runs/
+evals/results/
