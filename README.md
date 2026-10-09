@@ -4,7 +4,7 @@ Skills that let AI agents (Claude Code, Codex and other tools that read the [Age
 
 Every skill reads before it changes anything, previews each change with `--dry-run`, runs it only after the user confirms, uses a read-only key for diagnosis and never handles secrets in the chat.
 
-**Requires:** `arc` ([`@arcpanel/cli`](https://github.com/arc-panel-oss/arcpanel-cli)) 0.2.0 or later and an ArcPanel server with REST API v2. Version 0.1.0 is unreleased: it ships once `@arcpanel/cli` 0.2.0 is on npm.
+**Requires:** `arc` ([`@arcpanel/cli`](https://github.com/arc-panel-oss/arcpanel-cli)) 0.2.0 or later and an ArcPanel server with REST API v2. Version 0.1.0 is unreleased: it ships once `@arcpanel/cli` is on npm (0.3.0, the first release, is checked here).
 
 ## Skills
 

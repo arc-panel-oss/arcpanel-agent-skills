@@ -5616,6 +5616,177 @@
     "kind": "json"
   },
   {
+    "resource": "secrets",
+    "action": "list",
+    "operationId": "listSecrets",
+    "method": "GET",
+    "path": "/users/{user}/secrets",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "create",
+    "operationId": "createSecret",
+    "method": "POST",
+    "path": "/users/{user}/secrets",
+    "positionals": [
+      "user"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "get",
+    "operationId": "getSecret",
+    "method": "GET",
+    "path": "/users/{user}/secrets/{name}",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "update",
+    "operationId": "updateSecret",
+    "method": "PATCH",
+    "path": "/users/{user}/secrets/{name}",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "delete",
+    "operationId": "deleteSecret",
+    "method": "DELETE",
+    "path": "/users/{user}/secrets/{name}",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "force",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "rollback",
+    "operationId": "rollbackSecret",
+    "method": "POST",
+    "path": "/users/{user}/secrets/{name}/rollback",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "version",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "restart",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "secrets",
+    "action": "put-value",
+    "operationId": "putSecretValue",
+    "method": "PUT",
+    "path": "/users/{user}/secrets/{name}/value",
+    "positionals": [
+      "user",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "restart",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
     "resource": "backups",
     "action": "create-snapshot",
     "operationId": "createSnapshot",
