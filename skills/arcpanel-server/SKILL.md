@@ -1,6 +1,6 @@
 ---
 name: arcpanel-server
-description: Administers an ArcPanel server itself with arc, for administrator keys only - services (start, stop, restart), firewall rules, bans and IP sets, IP addresses, system packages and PHP versions, panel updates, the port registry and server settings. Refuses to act for reseller or user keys. Every change is previewed with a dry run and confirmed. Use it when an administrator asks to change the server, not a hosting account.
+description: Administers an ArcPanel server itself with arc, for administrator keys only - services (start, stop, restart), firewall rules, bans and IP sets, IP addresses, system packages, PHP versions, extensions, php.ini and PHP-FPM profiles, panel updates, the port registry and server settings. Refuses to act for reseller or user keys. Every change is previewed with a dry run and confirmed. Use it when an administrator asks to change the server, not a hosting account.
 license: MIT
 compatibility: Requires arc (@arcpanel/cli) 0.2.0 or later and an ArcPanel server with REST API v2.
 metadata:
@@ -35,17 +35,18 @@ First run `arc whoami --profile <panel>-read --output json --query "data.role"`.
 
 ## Reading
 
-| Need                         | Command                                                                                                                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Services, host, load, uptime | `arc server list-services --profile <panel>-read --output json --query "{services: data[].{name: name, running: running, cpu: cpu, memory_mb: memory_mb}, server: meta}"` |
-| One status report            | `arc server get-service-status disk --profile <panel>-read --output json` (`cpu`, `mem`, `disk`, `net`, `web`, `dns`, `mail`, `db`)                                       |
-| Firewall rules               | `arc server list-firewall-rules --profile <panel>-read --output json`                                                                                                     |
-| Bans and IP sets             | `arc server list-firewall-bans --profile <panel>-read --output json`, `arc server list-firewall-ipsets --profile <panel>-read --output json`                              |
-| IP addresses                 | `arc server list-ips --profile <panel>-read --output json --query "data[].{ip: ip, nat: nat, owner: owner, shared: shared}"`                                              |
-| System packages and PHP      | `arc server list-system-packages --profile <panel>-read --output json`                                                                                                    |
-| Panel updates                | `arc server list-updates --profile <panel>-read --output json`                                                                                                            |
-| Settings of the server       | `arc server get-settings --profile <panel>-read --output json --query "data.general"`                                                                                     |
-| Port registry                | `arc server get-port-registry --profile <panel>-read --output json --query "data.{range: range, findings: findings}"`                                                     |
+| Need                         | Command                                                                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Services, host, load, uptime | `arc server list-services --profile <panel>-read --output json --query "{services: data[].{name: name, running: running, cpu: cpu, memory_mb: memory_mb}, server: meta}"`                   |
+| One status report            | `arc server get-service-status disk --profile <panel>-read --output json` (`cpu`, `mem`, `disk`, `net`, `web`, `dns`, `mail`, `db`)                                                         |
+| Firewall rules               | `arc server list-firewall-rules --profile <panel>-read --output json`                                                                                                                       |
+| Bans and IP sets             | `arc server list-firewall-bans --profile <panel>-read --output json`, `arc server list-firewall-ipsets --profile <panel>-read --output json`                                                |
+| IP addresses                 | `arc server list-ips --profile <panel>-read --output json --query "data[].{ip: ip, nat: nat, owner: owner, shared: shared}"`                                                                |
+| System packages and PHP      | `arc server list-system-packages --profile <panel>-read --output json`                                                                                                                      |
+| PHP versions                 | `arc server list-php-versions --profile <panel>-read --output json --query "data[].{version: version, installed: installed, default: default, status: status, eol: eol, used_by: used_by}"` |
+| Panel updates                | `arc server list-updates --profile <panel>-read --output json`                                                                                                                              |
+| Settings of the server       | `arc server get-settings --profile <panel>-read --output json --query "data.general"`                                                                                                       |
+| Port registry                | `arc server get-port-registry --profile <panel>-read --output json --query "data.{range: range, findings: findings}"`                                                                       |
 
 All commands of the area: `arc commands --resource server --output json`.
 
@@ -67,8 +68,17 @@ Restarting the whole server (`arc server restart --confirm-hostname <hostname>`)
 ## Packages, PHP and updates
 
 - Install or remove a system package: `arc server install-system-package <slug> --dry-run --output json --profile <panel>` (`remove-system-package` needs `--yes`); queued, so run with `--wait` after confirmation.
-- PHP versions: `arc server set-php-versions --versions 8.3 --versions 8.4 --dry-run --output json --profile <panel>`. The list replaces the installed set: removing a version breaks sites that use it, so check the domains' backend templates first.
+- PHP versions on a panel without the PHP Manager: `arc server set-php-versions --versions 8.3 --versions 8.4 --dry-run --output json --profile <panel>`. The list replaces the installed set: removing a version breaks sites that use it, so check the domains' backend templates first. With the PHP Manager, use the section below.
 - Panel updates: read `list-updates`; `arc server run-updates --dry-run --output json --profile <panel>`, then with `--wait` after confirmation. The panel may restart during the update; say so.
+
+## PHP Manager
+
+The PHP Manager needs `arc` 0.4.0 or later and a panel that has it; if `list-php-versions` answers `E_NOTEXIST` (exit 5), the panel is older: use `set-php-versions` above. Versions are `x.y` (`8.4`); the SAPI is `fpm` (PHP-FPM, the sites) or `cli` (the command line and cron).
+
+- **Versions.** Read `list-php-versions`: `status` is `active`, `security` or `eol`, and only `installable` versions can be installed. Install: `arc server install-php-version 8.4 --dry-run --output json --profile <panel>`, then with `--wait`. Remove: `arc server remove-php-version 7.4 --dry-run --output json --profile <panel>`, then with `--yes --wait`. The default version and a version that `used_by` names cannot go; the refusal is `E_FORBIDDEN` with the domains in the message, not a key problem: say which domains must move first.
+- **Extensions.** Read `arc server list-php-extensions 8.4 --profile <panel>-read --output json --query "data[].{name: name, installed: installed, available: available, fpm: fpm, cli: cli, required: required, conflicts: conflicts}"`. Install one from the catalog: `arc server set-php-extension 8.4 redis --input-json '{"installed": true}' --dry-run --output json --profile <panel>`, then with `--wait`. Turn an installed module on or off: `arc server set-php-extension 8.4 opcache --fpm false --dry-run --output json --profile <panel>` (`--cli` alike). Remove: `arc server remove-php-extension 8.4 redis --dry-run --output json --profile <panel>`, then with `--yes --wait`. Required modules cannot be turned off (`E_FORBIDDEN`), conflicting ones not on together (`E_INUSE`); report it, do not force it. PHP-FPM restarts, and a change that stops it is undone.
+- **php.ini.** Read the directives: `arc server get-php-ini 8.4 fpm --profile <panel>-read --output json --query "data.values"`. Change a few: `arc server update-php-ini-values 8.4 fpm --input-json '{"values": {"memory_limit": "512M", "upload_max_filesize": "64M"}}' --dry-run --output json --profile <panel>`. The dry run answers `valid` and `findings`; show each old and new value and every finding. An invalid value answers `E_VALIDATION` (exit 6) with the line in `error.fields`. Each save keeps a backup: `arc server list-php-ini-backups 8.4 fpm --profile <panel>-read --output json`, and `arc server restore-php-ini-backup 8.4 fpm <backup> --dry-run --output json --profile <panel>` (then `--yes`) undoes a change. Replace the whole file (`replace-php-ini`) only when the user gives the full file.
+- **PHP-FPM profiles.** The process limits of a site's pool (`default`, `small`, `medium`, `large` and custom ones): `arc server list-php-profiles --profile <panel>-read --output json`. Create or change one with `create-php-profile` or `update-php-profile <profile>` (`--pm`, `--max-children`, `--max-requests`, …, dry run first); every domain on a changed profile reloads its pool. `delete-php-profile <profile>` refuses a profile in use; `--force` moves its domains to `default`, so name them first. Packages choose the allowed profiles (`arc packages update <package> --input-json '{"php": {"profiles": "default,small", "default_profile": "default"}}'`); domains choose within them (`arcpanel-sites`).
 
 ## Settings
 

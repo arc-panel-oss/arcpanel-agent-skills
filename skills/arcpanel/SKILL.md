@@ -38,17 +38,17 @@ Answer in the user's language; keep commands, flags and output as they are.
 
 ## Area skills
 
-| Request                                                                            | Skill                   |
-| ---------------------------------------------------------------------------------- | ----------------------- |
-| Install `arc`, create keys, configure profiles                                     | `arcpanel-setup`        |
-| A site is down or slow, errors 5xx or 4xx, certificate problems, a stopped service | `arcpanel-troubleshoot` |
-| Web domains, aliases, certificates, DNS zones and records                          | `arcpanel-sites`        |
-| Mail domains, accounts, aliases, DKIM, mail certificates, SMTP relay               | `arcpanel-mail`         |
-| Databases, database users and passwords, dumps                                     | `arcpanel-databases`    |
-| Backups, restic snapshots, downloads, restores                                     | `arcpanel-backups`      |
-| Node.js versions and apps, Docker apps: status, logs, environment, start and stop  | `arcpanel-apps`         |
-| Files of a user: list, read, upload, extract, download                             | `arcpanel-files`        |
-| Server (administrators only): services, firewall, IPs, packages, updates, settings | `arcpanel-server`       |
+| Request                                                                                 | Skill                   |
+| --------------------------------------------------------------------------------------- | ----------------------- |
+| Install `arc`, create keys, configure profiles                                          | `arcpanel-setup`        |
+| A site is down or slow, errors 5xx or 4xx, certificate problems, a stopped service      | `arcpanel-troubleshoot` |
+| Web domains, aliases, certificates, a site's PHP, DNS zones and records                 | `arcpanel-sites`        |
+| Mail domains, accounts, aliases, DKIM, mail certificates, SMTP relay                    | `arcpanel-mail`         |
+| Databases, database users and passwords, dumps                                          | `arcpanel-databases`    |
+| Backups, restic snapshots, downloads, restores                                          | `arcpanel-backups`      |
+| Node.js versions and apps, Docker apps: status, logs, environment, start and stop       | `arcpanel-apps`         |
+| Files of a user: list, read, upload, extract, download                                  | `arcpanel-files`        |
+| Server (administrators only): services, firewall, IPs, PHP, packages, updates, settings | `arcpanel-server`       |
 
 Diagnosis always starts in `arcpanel-troubleshoot`, even when the fix belongs to another area.
 

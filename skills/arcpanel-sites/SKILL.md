@@ -1,6 +1,6 @@
 ---
 name: arcpanel-sites
-description: Manages web sites on an ArcPanel server with arc - web domains, aliases, SSL certificates (Let's Encrypt or an uploaded certificate), DNS zones and DNS records. Every change is previewed with a dry run and runs only after the user confirms. Use it to add, change, suspend or delete a domain, add an alias, issue or install a certificate, or edit DNS records.
+description: Manages web sites on an ArcPanel server with arc - web domains, aliases, SSL certificates (Let's Encrypt or an uploaded certificate), the PHP version and PHP-FPM profile of a site, DNS zones and DNS records. Every change is previewed with a dry run and runs only after the user confirms. Use it to add, change, suspend or delete a domain, add an alias, issue or install a certificate, switch a site's PHP version, or edit DNS records.
 license: MIT
 compatibility: Requires arc (@arcpanel/cli) 0.2.0 or later and an ArcPanel server with REST API v2.
 metadata:
@@ -37,6 +37,7 @@ Answer in the user's language; keep commands, flags and output as they are.
 | One domain          | `arc web-domains get <user> <domain> --profile <panel>-read --output json`                                                                            |
 | DNS zones of a user | `arc dns list-zones <user> --profile <panel>-read --output json --query "data[].{domain: domain, ip: ip, records: records}"`                          |
 | Records of a zone   | `arc dns list-records <user> <domain> --profile <panel>-read --output json --query "data[].{id: id, name: name, type: type, value: value, ttl: ttl}"` |
+| PHP of a domain     | `arc web-domains get-php <user> <domain> --profile <panel>-read --output json --query "data.{version: version, profile: profile, allowed: allowed}"`  |
 | Error or access log | `arc web-domains get-logs <user> <domain> --type error --lines 100 --profile <panel>-read --output json`                                              |
 
 Find every command and flag of the area with `arc commands --resource web-domains --output json` and `arc commands --resource dns --output json`.
@@ -76,6 +77,16 @@ The private key is a secret (rule 5). The user writes it, never you:
 
 - Deleting a domain also removes its files, logs and certificates on the server. Say so before asking, and name the backups (`arcpanel-backups`) if the user may want one first.
 - `--yes` belongs only to the confirmed run, never to the dry run.
+
+## PHP of a site
+
+The PHP version and PHP-FPM profile (the process limits of the site's pool) of one domain; needs `arc` 0.4.0 or later and a panel with the PHP Manager (`E_NOTEXIST`, exit 5, means an older panel).
+
+1. Read `get-php` (table above): `allowed` lists the versions and profiles the user's package allows.
+2. Dry run: `arc web-domains set-php <user> <domain> --body-version 8.4 --body-profile medium --dry-run --output json --profile <panel>`, with only the field that changes. Pick only allowed values; a version or profile outside the package answers `E_FORBIDDEN` (exit 4): say that the package or an administrator must allow it.
+3. After a clear yes, the same command without `--dry-run`, then read `get-php` again. The site's PHP-FPM pool restarts, and a new version can break code written for the old one: say so before asking.
+
+Server-wide PHP (versions, extensions, `php.ini`, profiles) is `arcpanel-server`.
 
 ## DNS
 

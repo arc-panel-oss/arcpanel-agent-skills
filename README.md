@@ -4,22 +4,22 @@ Skills that let AI agents (Claude Code, Codex and other tools that read the [Age
 
 Every skill reads before it changes anything, previews each change with `--dry-run`, runs it only after the user confirms, uses a read-only key for diagnosis and never handles secrets in the chat.
 
-**Requires:** `arc` ([`@arcpanel/cli`](https://github.com/arc-panel-oss/arcpanel-cli)) 0.2.0 or later and an ArcPanel server with REST API v2. Version 0.1.0 is unreleased: it ships once `@arcpanel/cli` is on npm (0.3.0, the first release, is checked here).
+**Requires:** `arc` ([`@arcpanel/cli`](https://github.com/arc-panel-oss/arcpanel-cli)) 0.2.0 or later and an ArcPanel server with REST API v2. Version 0.1.0 is unreleased: it ships once `@arcpanel/cli` is on npm (0.4.0 is checked here). The PHP Manager workflows need `arc` 0.4.0 and a panel with E41.
 
 ## Skills
 
-| Skill                   | What it does                                                                                                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `arcpanel`              | Entry point: conventions of `arc`, routing to the area skills, users, packages, cron, SSH keys and the other areas |
-| `arcpanel-setup`        | Installs or checks `arc`, guides the creation of a `v2-read` and a `v2-write` key, verifies the profiles           |
-| `arcpanel-troubleshoot` | Read-only diagnosis: 5xx and 4xx sites, certificates, stopped services, exhausted resources                        |
-| `arcpanel-sites`        | Web domains, aliases, Let's Encrypt and uploaded certificates, DNS zones and records                               |
-| `arcpanel-mail`         | Mail domains, mailboxes, aliases, DKIM, mail certificates, SMTP relay                                              |
-| `arcpanel-databases`    | Databases, database users and passwords, dumps                                                                     |
-| `arcpanel-backups`      | Backups and restic snapshots, downloads, restores                                                                  |
-| `arcpanel-apps`         | Node.js versions and apps, Docker apps                                                                             |
-| `arcpanel-files`        | Files of a hosting user: list, read, edit, upload, extract, download                                               |
-| `arcpanel-server`       | Administrators only: services, firewall, IPs, packages, updates, settings                                          |
+| Skill                   | What it does                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `arcpanel`              | Entry point: conventions of `arc`, routing to the area skills, users, packages, cron, SSH keys and the other areas        |
+| `arcpanel-setup`        | Installs or checks `arc`, guides the creation of a `v2-read` and a `v2-write` key, verifies the profiles                  |
+| `arcpanel-troubleshoot` | Read-only diagnosis: 5xx and 4xx sites, certificates, stopped services, exhausted resources                               |
+| `arcpanel-sites`        | Web domains, aliases, Let's Encrypt and uploaded certificates, a site's PHP version and profile, DNS zones and records    |
+| `arcpanel-mail`         | Mail domains, mailboxes, aliases, DKIM, mail certificates, SMTP relay                                                     |
+| `arcpanel-databases`    | Databases, database users and passwords, dumps                                                                            |
+| `arcpanel-backups`      | Backups and restic snapshots, downloads, restores                                                                         |
+| `arcpanel-apps`         | Node.js versions and apps, Docker apps                                                                                    |
+| `arcpanel-files`        | Files of a hosting user: list, read, edit, upload, extract, download                                                      |
+| `arcpanel-server`       | Administrators only: services, firewall, IPs, PHP versions, extensions, php.ini and profiles, packages, updates, settings |
 
 ## Install
 

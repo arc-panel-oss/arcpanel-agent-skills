@@ -24,8 +24,8 @@
     "release:verify": "tsx scripts/verify-release.ts"
   },
   "devDependencies": {
-    "@arcpanel/cli": "~0.3.0",
-    "@arcpanel/sdk": "~0.3.0",
+    "@arcpanel/cli": "~0.4.0",
+    "@arcpanel/sdk": "~0.4.0",
     "@types/node": "^24.19.1",
     "eslint": "^9.39.5",
     "markdownlint-cli2": "^0.23.3",

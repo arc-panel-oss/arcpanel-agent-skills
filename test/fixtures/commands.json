@@ -161,7 +161,7 @@
     ],
     "flags": [
       {
-        "name": "version",
+        "name": "query-version",
         "type": "string",
         "required": false
       }
@@ -1117,6 +1117,448 @@
   },
   {
     "resource": "server",
+    "action": "list-php-profiles",
+    "operationId": "listPhpProfiles",
+    "method": "GET",
+    "path": "/system/php/profiles",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "create-php-profile",
+    "operationId": "createPhpProfile",
+    "method": "POST",
+    "path": "/system/php/profiles",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "pm",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "ondemand",
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "name": "max-children",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "start-servers",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "min-spare",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max-spare",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max-requests",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "idle-timeout",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "request-terminate-timeout",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-php-profile",
+    "operationId": "getPhpProfile",
+    "method": "GET",
+    "path": "/system/php/profiles/{profile}",
+    "positionals": [
+      "profile"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "update-php-profile",
+    "operationId": "updatePhpProfile",
+    "method": "PUT",
+    "path": "/system/php/profiles/{profile}",
+    "positionals": [
+      "profile"
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "pm",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "ondemand",
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "name": "max-children",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "start-servers",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "min-spare",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max-spare",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max-requests",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "idle-timeout",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "request-terminate-timeout",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "delete-php-profile",
+    "operationId": "deletePhpProfile",
+    "method": "DELETE",
+    "path": "/system/php/profiles/{profile}",
+    "positionals": [
+      "profile"
+    ],
+    "flags": [
+      {
+        "name": "force",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-php-versions",
+    "operationId": "listPhpVersions",
+    "method": "GET",
+    "path": "/system/php/versions",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-php-version",
+    "operationId": "getPhpVersion",
+    "method": "GET",
+    "path": "/system/php/versions/{php}",
+    "positionals": [
+      "php"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "install-php-version",
+    "operationId": "installPhpVersion",
+    "method": "POST",
+    "path": "/system/php/versions/{php}",
+    "positionals": [
+      "php"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "remove-php-version",
+    "operationId": "removePhpVersion",
+    "method": "DELETE",
+    "path": "/system/php/versions/{php}",
+    "positionals": [
+      "php"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-php-extensions",
+    "operationId": "listPhpExtensions",
+    "method": "GET",
+    "path": "/system/php/versions/{php}/extensions",
+    "positionals": [
+      "php"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "set-php-extension",
+    "operationId": "setPhpExtension",
+    "method": "PUT",
+    "path": "/system/php/versions/{php}/extensions/{name}",
+    "positionals": [
+      "php",
+      "name"
+    ],
+    "flags": [
+      {
+        "name": "fpm",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "cli",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "remove-php-extension",
+    "operationId": "removePhpExtension",
+    "method": "DELETE",
+    "path": "/system/php/versions/{php}/extensions/{name}",
+    "positionals": [
+      "php",
+      "name"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": true,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "get-php-ini",
+    "operationId": "getPhpIni",
+    "method": "GET",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "positionals": [
+      "php",
+      "sapi"
+    ],
+    "flags": [
+      {
+        "name": "raw",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "replace-php-ini",
+    "operationId": "replacePhpIni",
+    "method": "PUT",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "positionals": [
+      "php",
+      "sapi"
+    ],
+    "flags": [
+      {
+        "name": "content",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "update-php-ini-values",
+    "operationId": "updatePhpIniValues",
+    "method": "PATCH",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "positionals": [
+      "php",
+      "sapi"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "list-php-ini-backups",
+    "operationId": "listPhpIniBackups",
+    "method": "GET",
+    "path": "/system/php/versions/{php}/ini/{sapi}/backups",
+    "positionals": [
+      "php",
+      "sapi"
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
+    "action": "restore-php-ini-backup",
+    "operationId": "restorePhpIniBackup",
+    "method": "POST",
+    "path": "/system/php/versions/{php}/ini/{sapi}/backups/{backup}/restore",
+    "positionals": [
+      "php",
+      "sapi",
+      "backup"
+    ],
+    "flags": [],
+    "dryRun": true,
+    "confirmation": true,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "server",
     "action": "get-port-registry",
     "operationId": "getPortRegistry",
     "method": "GET",
@@ -1720,8 +2162,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "0",
           "1",
+          "0",
           "2"
         ]
       },
@@ -1730,8 +2172,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1739,8 +2181,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1748,8 +2190,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1757,8 +2199,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1766,8 +2208,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1775,8 +2217,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1784,8 +2226,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1793,8 +2235,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1802,8 +2244,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1811,8 +2253,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1820,8 +2262,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       },
       {
@@ -1859,8 +2301,8 @@
         "type": "string",
         "required": false,
         "enum": [
-          "no",
-          "yes"
+          "yes",
+          "no"
         ]
       }
     ],
@@ -3432,7 +3874,7 @@
         "required": false
       },
       {
-        "name": "version",
+        "name": "body-version",
         "type": "string",
         "required": false
       },
@@ -3675,7 +4117,7 @@
         ]
       },
       {
-        "name": "version",
+        "name": "body-version",
         "type": "string",
         "required": false
       }
@@ -4831,7 +5273,7 @@
         "required": false
       },
       {
-        "name": "version",
+        "name": "body-version",
         "type": "string",
         "required": false
       },
@@ -4926,7 +5368,7 @@
         "required": false
       },
       {
-        "name": "version",
+        "name": "body-version",
         "type": "string",
         "required": false
       },
@@ -5744,7 +6186,7 @@
     ],
     "flags": [
       {
-        "name": "version",
+        "name": "body-version",
         "type": "number",
         "required": true
       },
@@ -6334,6 +6776,49 @@
       }
     ],
     "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "get-php",
+    "operationId": "getWebDomainPhp",
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}/php",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [],
+    "dryRun": false,
+    "confirmation": false,
+    "async": false,
+    "kind": "json"
+  },
+  {
+    "resource": "web-domains",
+    "action": "set-php",
+    "operationId": "setWebDomainPhp",
+    "method": "PUT",
+    "path": "/users/{user}/web-domains/{domain}/php",
+    "positionals": [
+      "user",
+      "domain"
+    ],
+    "flags": [
+      {
+        "name": "body-version",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "body-profile",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "dryRun": true,
     "confirmation": false,
     "async": false,
     "kind": "json"
