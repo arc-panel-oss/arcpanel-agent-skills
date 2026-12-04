@@ -58,7 +58,7 @@ for label in $PROFILES; do
 	[ "$label" = none ] && continue
 	name="$(profile_name "$label")"
 	key="$label"
-	[ "$label" = read-as-write ] && key=read
+	[ "$label" = read-as-write ] && key='read'
 	var="$(echo "$key" | tr 'a-z-' 'A-Z_')"
 	id_var="EVAL_${var}_KEY_ID"
 	secret_var="EVAL_${var}_SECRET"
